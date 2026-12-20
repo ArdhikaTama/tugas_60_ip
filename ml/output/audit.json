@@ -1,0 +1,642 @@
+{
+  "audit": {
+    "file_rows": 628052,
+    "columns": [
+      "IP Address",
+      "Interval Mulai",
+      "Interval Selesai",
+      "Total Login",
+      "Jumlah Gagal",
+      "Jumlah Berhasil",
+      "Unique Username",
+      "Invalid User Count",
+      "Durasi Window (detik)",
+      "Login Rate (/s)",
+      "Failed Ratio",
+      "Max Consecutive Failed",
+      "Label"
+    ],
+    "dtypes": {
+      "IP Address": "str",
+      "Interval Mulai": "str",
+      "Interval Selesai": "str",
+      "Total Login": "int64",
+      "Jumlah Gagal": "int64",
+      "Jumlah Berhasil": "int64",
+      "Unique Username": "int64",
+      "Invalid User Count": "int64",
+      "Durasi Window (detik)": "int64",
+      "Login Rate (/s)": "float64",
+      "Failed Ratio": "float64",
+      "Max Consecutive Failed": "int64",
+      "Label": "str"
+    },
+    "missing_values": {},
+    "label_distribution": {
+      "Normal": 588131,
+      "Serangan": 30057,
+      "Perlu Ditinjau": 9864
+    },
+    "unique_ip": 2731,
+    "duplicate_ip_interval": 0,
+    "time_range": [
+      "2026-09-20 06:00:00",
+      "2026-10-30 22:59:00"
+    ],
+    "sorted_by_ip": true,
+    "sorted_by_time": false,
+    "time_backwards_within_ip": 0
+  },
+  "splits": {
+    "sequential_train": {
+      "Normal": 376321,
+      "Serangan": 18931,
+      "Perlu Ditinjau": 6701
+    },
+    "sequential_validation": {
+      "Normal": 99748,
+      "Perlu Ditinjau": 371,
+      "Serangan": 369
+    },
+    "sequential_test": {
+      "Normal": 112062,
+      "Serangan": 10757,
+      "Perlu Ditinjau": 2792
+    },
+    "stratified_train": {
+      "Normal": 376404,
+      "Serangan": 19236,
+      "Perlu Ditinjau": 6313
+    },
+    "stratified_validation": {
+      "Normal": 94101,
+      "Serangan": 4809,
+      "Perlu Ditinjau": 1578
+    },
+    "stratified_test": {
+      "Normal": 117626,
+      "Serangan": 6012,
+      "Perlu Ditinjau": 1973
+    },
+    "time_train": {
+      "Normal": 374997,
+      "Serangan": 20047,
+      "Perlu Ditinjau": 6909
+    },
+    "time_validation": {
+      "Normal": 96373,
+      "Serangan": 2627,
+      "Perlu Ditinjau": 1488
+    },
+    "time_test": {
+      "Normal": 116761,
+      "Serangan": 7383,
+      "Perlu Ditinjau": 1467
+    }
+  },
+  "matrices": [
+    {
+      "file": "A_sequential_binary.npz",
+      "scenario": "A",
+      "split": "sequential",
+      "task": "binary",
+      "features": [
+        "Jumlah Gagal",
+        "Jumlah Berhasil"
+      ],
+      "train_rows": 395252,
+      "val_rows": 100117,
+      "test_rows": 122819,
+      "y_train_dist": {
+        "0": 376321,
+        "1": 18931
+      },
+      "y_val_dist": {
+        "0": 99748,
+        "1": 369
+      },
+      "y_test_dist": {
+        "0": 112062,
+        "1": 10757
+      },
+      "rows_perlu_ditinjau_dibuang": {
+        "train": 6701,
+        "validation": 371,
+        "test": 2792
+      }
+    },
+    {
+      "file": "A_sequential_multi.npz",
+      "scenario": "A",
+      "split": "sequential",
+      "task": "multi",
+      "features": [
+        "Jumlah Gagal",
+        "Jumlah Berhasil"
+      ],
+      "train_rows": 401953,
+      "val_rows": 100488,
+      "test_rows": 125611,
+      "y_train_dist": {
+        "0": 376321,
+        "1": 18931,
+        "2": 6701
+      },
+      "y_val_dist": {
+        "0": 99748,
+        "1": 369,
+        "2": 371
+      },
+      "y_test_dist": {
+        "0": 112062,
+        "1": 10757,
+        "2": 2792
+      }
+    },
+    {
+      "file": "B_sequential_binary.npz",
+      "scenario": "B",
+      "split": "sequential",
+      "task": "binary",
+      "features": [
+        "Unique Username",
+        "Durasi Window (detik)",
+        "Login Rate (/s)",
+        "Invalid User Count",
+        "Max Consecutive Failed"
+      ],
+      "train_rows": 395252,
+      "val_rows": 100117,
+      "test_rows": 122819,
+      "y_train_dist": {
+        "0": 376321,
+        "1": 18931
+      },
+      "y_val_dist": {
+        "0": 99748,
+        "1": 369
+      },
+      "y_test_dist": {
+        "0": 112062,
+        "1": 10757
+      },
+      "rows_perlu_ditinjau_dibuang": {
+        "train": 6701,
+        "validation": 371,
+        "test": 2792
+      }
+    },
+    {
+      "file": "B_sequential_multi.npz",
+      "scenario": "B",
+      "split": "sequential",
+      "task": "multi",
+      "features": [
+        "Unique Username",
+        "Durasi Window (detik)",
+        "Login Rate (/s)",
+        "Invalid User Count",
+        "Max Consecutive Failed"
+      ],
+      "train_rows": 401953,
+      "val_rows": 100488,
+      "test_rows": 125611,
+      "y_train_dist": {
+        "0": 376321,
+        "1": 18931,
+        "2": 6701
+      },
+      "y_val_dist": {
+        "0": 99748,
+        "1": 369,
+        "2": 371
+      },
+      "y_test_dist": {
+        "0": 112062,
+        "1": 10757,
+        "2": 2792
+      }
+    },
+    {
+      "file": "C_sequential_binary.npz",
+      "scenario": "C",
+      "split": "sequential",
+      "task": "binary",
+      "features": [
+        "Unique Username",
+        "Invalid User Count"
+      ],
+      "train_rows": 395252,
+      "val_rows": 100117,
+      "test_rows": 122819,
+      "y_train_dist": {
+        "0": 376321,
+        "1": 18931
+      },
+      "y_val_dist": {
+        "0": 99748,
+        "1": 369
+      },
+      "y_test_dist": {
+        "0": 112062,
+        "1": 10757
+      },
+      "rows_perlu_ditinjau_dibuang": {
+        "train": 6701,
+        "validation": 371,
+        "test": 2792
+      }
+    },
+    {
+      "file": "C_sequential_multi.npz",
+      "scenario": "C",
+      "split": "sequential",
+      "task": "multi",
+      "features": [
+        "Unique Username",
+        "Invalid User Count"
+      ],
+      "train_rows": 401953,
+      "val_rows": 100488,
+      "test_rows": 125611,
+      "y_train_dist": {
+        "0": 376321,
+        "1": 18931,
+        "2": 6701
+      },
+      "y_val_dist": {
+        "0": 99748,
+        "1": 369,
+        "2": 371
+      },
+      "y_test_dist": {
+        "0": 112062,
+        "1": 10757,
+        "2": 2792
+      }
+    },
+    {
+      "file": "A_stratified_binary.npz",
+      "scenario": "A",
+      "split": "stratified",
+      "task": "binary",
+      "features": [
+        "Jumlah Gagal",
+        "Jumlah Berhasil"
+      ],
+      "train_rows": 395640,
+      "val_rows": 98910,
+      "test_rows": 123638,
+      "y_train_dist": {
+        "0": 376404,
+        "1": 19236
+      },
+      "y_val_dist": {
+        "0": 94101,
+        "1": 4809
+      },
+      "y_test_dist": {
+        "0": 117626,
+        "1": 6012
+      },
+      "rows_perlu_ditinjau_dibuang": {
+        "train": 6313,
+        "validation": 1578,
+        "test": 1973
+      }
+    },
+    {
+      "file": "A_stratified_multi.npz",
+      "scenario": "A",
+      "split": "stratified",
+      "task": "multi",
+      "features": [
+        "Jumlah Gagal",
+        "Jumlah Berhasil"
+      ],
+      "train_rows": 401953,
+      "val_rows": 100488,
+      "test_rows": 125611,
+      "y_train_dist": {
+        "0": 376404,
+        "1": 19236,
+        "2": 6313
+      },
+      "y_val_dist": {
+        "0": 94101,
+        "1": 4809,
+        "2": 1578
+      },
+      "y_test_dist": {
+        "0": 117626,
+        "1": 6012,
+        "2": 1973
+      }
+    },
+    {
+      "file": "B_stratified_binary.npz",
+      "scenario": "B",
+      "split": "stratified",
+      "task": "binary",
+      "features": [
+        "Unique Username",
+        "Durasi Window (detik)",
+        "Login Rate (/s)",
+        "Invalid User Count",
+        "Max Consecutive Failed"
+      ],
+      "train_rows": 395640,
+      "val_rows": 98910,
+      "test_rows": 123638,
+      "y_train_dist": {
+        "0": 376404,
+        "1": 19236
+      },
+      "y_val_dist": {
+        "0": 94101,
+        "1": 4809
+      },
+      "y_test_dist": {
+        "0": 117626,
+        "1": 6012
+      },
+      "rows_perlu_ditinjau_dibuang": {
+        "train": 6313,
+        "validation": 1578,
+        "test": 1973
+      }
+    },
+    {
+      "file": "B_stratified_multi.npz",
+      "scenario": "B",
+      "split": "stratified",
+      "task": "multi",
+      "features": [
+        "Unique Username",
+        "Durasi Window (detik)",
+        "Login Rate (/s)",
+        "Invalid User Count",
+        "Max Consecutive Failed"
+      ],
+      "train_rows": 401953,
+      "val_rows": 100488,
+      "test_rows": 125611,
+      "y_train_dist": {
+        "0": 376404,
+        "1": 19236,
+        "2": 6313
+      },
+      "y_val_dist": {
+        "0": 94101,
+        "1": 4809,
+        "2": 1578
+      },
+      "y_test_dist": {
+        "0": 117626,
+        "1": 6012,
+        "2": 1973
+      }
+    },
+    {
+      "file": "C_stratified_binary.npz",
+      "scenario": "C",
+      "split": "stratified",
+      "task": "binary",
+      "features": [
+        "Unique Username",
+        "Invalid User Count"
+      ],
+      "train_rows": 395640,
+      "val_rows": 98910,
+      "test_rows": 123638,
+      "y_train_dist": {
+        "0": 376404,
+        "1": 19236
+      },
+      "y_val_dist": {
+        "0": 94101,
+        "1": 4809
+      },
+      "y_test_dist": {
+        "0": 117626,
+        "1": 6012
+      },
+      "rows_perlu_ditinjau_dibuang": {
+        "train": 6313,
+        "validation": 1578,
+        "test": 1973
+      }
+    },
+    {
+      "file": "C_stratified_multi.npz",
+      "scenario": "C",
+      "split": "stratified",
+      "task": "multi",
+      "features": [
+        "Unique Username",
+        "Invalid User Count"
+      ],
+      "train_rows": 401953,
+      "val_rows": 100488,
+      "test_rows": 125611,
+      "y_train_dist": {
+        "0": 376404,
+        "1": 19236,
+        "2": 6313
+      },
+      "y_val_dist": {
+        "0": 94101,
+        "1": 4809,
+        "2": 1578
+      },
+      "y_test_dist": {
+        "0": 117626,
+        "1": 6012,
+        "2": 1973
+      }
+    },
+    {
+      "file": "A_time_binary.npz",
+      "scenario": "A",
+      "split": "time",
+      "task": "binary",
+      "features": [
+        "Jumlah Gagal",
+        "Jumlah Berhasil"
+      ],
+      "train_rows": 395044,
+      "val_rows": 99000,
+      "test_rows": 124144,
+      "y_train_dist": {
+        "0": 374997,
+        "1": 20047
+      },
+      "y_val_dist": {
+        "0": 96373,
+        "1": 2627
+      },
+      "y_test_dist": {
+        "0": 116761,
+        "1": 7383
+      },
+      "rows_perlu_ditinjau_dibuang": {
+        "train": 6909,
+        "validation": 1488,
+        "test": 1467
+      }
+    },
+    {
+      "file": "A_time_multi.npz",
+      "scenario": "A",
+      "split": "time",
+      "task": "multi",
+      "features": [
+        "Jumlah Gagal",
+        "Jumlah Berhasil"
+      ],
+      "train_rows": 401953,
+      "val_rows": 100488,
+      "test_rows": 125611,
+      "y_train_dist": {
+        "0": 374997,
+        "1": 20047,
+        "2": 6909
+      },
+      "y_val_dist": {
+        "0": 96373,
+        "1": 2627,
+        "2": 1488
+      },
+      "y_test_dist": {
+        "0": 116761,
+        "1": 7383,
+        "2": 1467
+      }
+    },
+    {
+      "file": "B_time_binary.npz",
+      "scenario": "B",
+      "split": "time",
+      "task": "binary",
+      "features": [
+        "Unique Username",
+        "Durasi Window (detik)",
+        "Login Rate (/s)",
+        "Invalid User Count",
+        "Max Consecutive Failed"
+      ],
+      "train_rows": 395044,
+      "val_rows": 99000,
+      "test_rows": 124144,
+      "y_train_dist": {
+        "0": 374997,
+        "1": 20047
+      },
+      "y_val_dist": {
+        "0": 96373,
+        "1": 2627
+      },
+      "y_test_dist": {
+        "0": 116761,
+        "1": 7383
+      },
+      "rows_perlu_ditinjau_dibuang": {
+        "train": 6909,
+        "validation": 1488,
+        "test": 1467
+      }
+    },
+    {
+      "file": "B_time_multi.npz",
+      "scenario": "B",
+      "split": "time",
+      "task": "multi",
+      "features": [
+        "Unique Username",
+        "Durasi Window (detik)",
+        "Login Rate (/s)",
+        "Invalid User Count",
+        "Max Consecutive Failed"
+      ],
+      "train_rows": 401953,
+      "val_rows": 100488,
+      "test_rows": 125611,
+      "y_train_dist": {
+        "0": 374997,
+        "1": 20047,
+        "2": 6909
+      },
+      "y_val_dist": {
+        "0": 96373,
+        "1": 2627,
+        "2": 1488
+      },
+      "y_test_dist": {
+        "0": 116761,
+        "1": 7383,
+        "2": 1467
+      }
+    },
+    {
+      "file": "C_time_binary.npz",
+      "scenario": "C",
+      "split": "time",
+      "task": "binary",
+      "features": [
+        "Unique Username",
+        "Invalid User Count"
+      ],
+      "train_rows": 395044,
+      "val_rows": 99000,
+      "test_rows": 124144,
+      "y_train_dist": {
+        "0": 374997,
+        "1": 20047
+      },
+      "y_val_dist": {
+        "0": 96373,
+        "1": 2627
+      },
+      "y_test_dist": {
+        "0": 116761,
+        "1": 7383
+      },
+      "rows_perlu_ditinjau_dibuang": {
+        "train": 6909,
+        "validation": 1488,
+        "test": 1467
+      }
+    },
+    {
+      "file": "C_time_multi.npz",
+      "scenario": "C",
+      "split": "time",
+      "task": "multi",
+      "features": [
+        "Unique Username",
+        "Invalid User Count"
+      ],
+      "train_rows": 401953,
+      "val_rows": 100488,
+      "test_rows": 125611,
+      "y_train_dist": {
+        "0": 374997,
+        "1": 20047,
+        "2": 6909
+      },
+      "y_val_dist": {
+        "0": 96373,
+        "1": 2627,
+        "2": 1488
+      },
+      "y_test_dist": {
+        "0": 116761,
+        "1": 7383,
+        "2": 1467
+      }
+    }
+  ],
+  "dropped": {
+    "perlu_ditinjau_rows": 9864
+  }
+}

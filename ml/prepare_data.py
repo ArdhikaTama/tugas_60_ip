@@ -207,13 +207,24 @@ def main():
             y2 = (y3 == 1).astype(np.int8)
             rank = np.full(len(df), -1, dtype=int)  # posisi baris baru setelah Perlu_Ditinjau dibuang
             rank[keep] = np.arange(int(keep.sum()))
+
+            def to_kept(idx):
+                """Indeks penuh -> posisi di matriks biner, baris Perlu_Ditinjau dibuang."""
+                pos = rank[idx]
+                return pos[pos >= 0]
+
+            tr_k, va_k, te_k = to_kept(tr), to_kept(va), to_kept(te)
             path, meta = save_split(
                 data_dir, scen, scheme, "binary",
                 X[keep], y2[keep],
-                rank[tr], rank[va], rank[te],
+                tr_k, va_k, te_k,
                 features,
             )
-            meta["rows_perlu_ditinjau_dibuang"] = int(np.sum(~keep))
+            meta["rows_perlu_ditinjau_dibuang"] = {
+                "train": int(len(tr) - len(tr_k)),
+                "validation": int(len(va) - len(va_k)),
+                "test": int(len(te) - len(te_k)),
+            }
             report["matrices"].append(meta)
             print(f"[{scen}/{scheme}/binary] {path.name} -> {meta['train_rows']:,}/{meta['val_rows']:,}/{meta['test_rows']:,}")
 
