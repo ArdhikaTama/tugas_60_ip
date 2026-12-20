@@ -128,9 +128,15 @@ Unique Username, Durasi Window (detik), Login Rate (/s), Invalid User Count,
 Max Consecutive Failed
 ```
 
+**Skenario C (uji kebocoran, hanya fitur bersih)**
+
+```
+Unique Username, Invalid User Count
+```
+
 Alasan pemilihan Skenario B: label dibuat oleh aturan deterministik yang hanya membaca `Jumlah Gagal` dan `Jumlah Berhasil` (`failed >= 5` dan `accepted == 0`). Fitur `Total Login`, `Failed Ratio`, dan turunannya juga menentukan label hampir secara langsung. Fitur semacam itu adalah **kebocoran label (label leakage)**: model tidak belajar pola serangan, melainkan menghafal aturan pembuat label. Skenario B menghapus seluruh fitur tersebut supaya skor yang didapat lebih mencerminkan pola perilaku, bukan hafalan aturan.
 
-Keterbatasan Skenario B yang harus diakui: `Max Consecutive Failed` ternyata hampir identik dengan `Jumlah Gagal` (korelasi 0,9946), dan `Login Rate` = `Total Login / 60`. Jadi kebocoran tidak hilang sepenuhnya, hanya berkurang. `Unique Username` dan `Invalid User Count` adalah dua fitur yang paling "bersih" dari kebocoran langsung, keduanya juga punya korelasi cukup tinggi dengan label Serangan (+0,68 dan +0,49).
+Alasan pemilihan Skenario C: audit pada bagian 2.4 menunjukkan Skenario B masih bocor karena `Max Consecutive Failed` hampir identik dengan `Jumlah Gagal` (korelasi 0,9946) dan `Login Rate` = `Total Login / 60`. Dua fitur itu masih membawa informasi label. Skenario C hanya menyisakan `Unique Username` dan `Invalid User Count`, yaitu dua kolom yang tidak dipakai menyusun label dan tidak bisa dipakai menghitung ulang `Jumlah Gagal` atau `Jumlah Berhasil`. Perbandingan A, B, dan C inilah yang menunjukkan berapa besar skor tinggi berasal dari kebocoran.
 
 ### 3.2 Pembagian data
 

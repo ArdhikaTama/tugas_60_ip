@@ -24,6 +24,8 @@ CLASSES3 = ["Normal", "Serangan", "Perlu Ditinjau"]
 LABEL_TO_INT = {"Normal": 0, "Serangan": 1, "Perlu Ditinjau": 2}
 
 # Skenario A: ikut contoh dosen. Skenario B: buang fitur yang trivial menurunkan label.
+# Skenario C: hanya fitur yang tidak menyusun aturan label (tanpa gagal, berhasil, total,
+# login rate, max consecutive failed, failed ratio) supaya skor bebas kebocoran label.
 SCENARIOS = {
     "A": ["Jumlah Gagal", "Jumlah Berhasil"],
     "B": [
@@ -33,6 +35,7 @@ SCENARIOS = {
         "Invalid User Count",
         "Max Consecutive Failed",
     ],
+    "C": ["Unique Username", "Invalid User Count"],
 }
 
 SPLIT_RATIO = (0.64, 0.16, 0.20)
@@ -161,6 +164,13 @@ def main():
         default=["sequential"],
         choices=["sequential", "stratified", "time"],
     )
+    ap.add_argument(
+        "--scenarios",
+        nargs="+",
+        default=list(SCENARIOS),
+        choices=list(SCENARIOS),
+        help="Skenario fitur yang dibuat",
+    )
     args = ap.parse_args()
 
     t0 = time.time()
@@ -189,7 +199,8 @@ def main():
         tr, va, te = split_indices(df, scheme, y3)
         report["splits"].update(describe_split(scheme, df, tr, va, te))
 
-        for scen, features in SCENARIOS.items():
+        for scen in args.scenarios:
+            features = SCENARIOS[scen]
             X = build_matrix(df, features)
             # task biner: hanya Normal (0) dan Serangan (1)
             keep = y3 != 2
