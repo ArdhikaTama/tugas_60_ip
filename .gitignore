@@ -1,0 +1,9 @@
+# Lingkungan & artefak besar (jangan di-commit)
+ml/.venv/
+ml/output/data/
+ml/output/preds/
+ml/output/run_stdout.txt
+__pycache__/
+*.pyc
+*.pkl
+*.joblib
