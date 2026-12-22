@@ -7,3 +7,6 @@ __pycache__/
 *.pyc
 *.pkl
 *.joblib
+
+# File sementara Office saat dokumen sedang dibuka
+~$*
